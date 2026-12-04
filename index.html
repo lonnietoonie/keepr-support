@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keepr features</title>
+<meta name="description" content="Everything Keepr, the photo cleaner for iPhone and iPad, does today, and what is coming next.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&family=Inter:wght@400;500;600&display=swap">
+<style>
+/* VOICE work reference, written for the person who builds Keepr
+   IDEA the app's own Collections screen: dark canvas, rounded tiles, coloured rings
+   PICTURE a tile per area of the app, sized and filled by how many features it holds
+   COLOUR Keepr night #0c0d12, periwinkle accent #9aa0ff, keep green #3ddc97, sky #6cc4ff, teal #45d6c4
+   TYPE Nunito (the rounded headings the app uses) + Inter
+   LAYOUT title and counts across the top, tile map beneath, then a search bar and one section per area */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6fb,#0c0d12);--card:light-dark(#ffffff,#17181f);--ink:light-dark(#14151c,#f3f3f7);--sub:light-dark(#5d6070,#a3a6b4);--rule:light-dark(#e3e4ec,#262834);--acc:light-dark(#5b62e6,#9aa0ff);--keep:light-dark(#139a63,#3ddc97);--sky:light-dark(#1f7fc4,#6cc4ff);--new:light-dark(#b3367a,#ff8cc6)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Nunito,system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;font-weight:900;text-wrap:balance}
+h2{font-size:26px;font-weight:900;line-height:1.1}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--sub);max-width:62ch;margin:12px 0 0;font-size:17px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px;margin-top:24px}
+.fg{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px 16px}
+.fg b{display:block;font:900 clamp(28px,4vw,36px)/1 Nunito,sans-serif}
+.fg span{color:var(--sub);font-size:14px}
+.map{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:24px}
+.tile{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:118px;padding:12px 14px;border-radius:18px;background:var(--card);border:2px solid var(--rule);color:var(--ink);text-decoration:none;overflow:hidden}
+.tile:hover,.tile:focus-visible{border-color:var(--c);outline:none}
+.tile i{position:absolute;inset:auto 0 0 0;background:color-mix(in srgb,var(--c) 22%,transparent)}
+.tile strong{position:relative;font:800 17px/1.2 Nunito,sans-serif}
+.tile small{position:relative;color:var(--sub);font-size:13px}
+.tile em{position:absolute;top:10px;right:12px;font:900 22px/1 Nunito,sans-serif;font-style:normal;color:var(--c)}
+.bar{position:sticky;top:0;z-index:2;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--rule);padding:10px max(5vw,16px)}
+.bar .wrap{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#q{flex:1 1 240px;font:16px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--rule);background:var(--card);color:var(--ink)}
+#q:focus{outline:2px solid var(--acc);outline-offset:1px}
+.tog{min-height:44px;padding:0 16px;border-radius:12px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.tog[aria-pressed=true]{background:var(--new);border-color:var(--new);color:#fff}
+#count{color:var(--sub);font-size:14px;white-space:nowrap}
+section{margin-top:40px}
+section header{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:2px solid var(--c);padding-bottom:8px}
+section header p{margin:0;color:var(--sub);font-size:15px}
+ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,360px),1fr));column-gap:28px}
+li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;padding:14px 0;border-bottom:1px solid var(--rule)}
+li h3{font-size:17px;font-weight:800;line-height:1.25}
+li p{grid-column:1/-1;margin:0;color:var(--sub);font-size:15px}
+.v{font-size:13px;font-weight:600;color:var(--sub);white-space:nowrap;align-self:start;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--sub) 14%,transparent)}
+.v.n{color:#fff;background:var(--new)}
+.links{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:12px;background:var(--acc);color:#fff;font:700 15px Inter,sans-serif;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+footer a{color:var(--acc)}
+.empty{color:var(--sub);margin-top:32px;display:none}
+footer{color:var(--sub);font-size:14px;border-top:1px solid var(--rule);margin-top:48px;padding-top:16px}
+@media(prefers-reduced-motion:no-preference){.tile i{transition:height .6s ease}}
+@media(max-width:600px){.map{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{min-height:96px}}
+</style>
+</head>
+<body>
+<div class="band"><div class="wrap">
+  <h1>Everything Keepr does</h1>
+  <p class="lede">Keepr is a photo cleaner for iPhone and iPad: swipe to keep or bin, clear duplicates and blurry shots, shrink big videos, and lock private photos in an encrypted Vault. Everything happens on your phone. Each feature shows the version that brought it.</p>
+  <div class="links"><a class="btn" href="https://github.com/lonnietoonie/keepr-support/issues/new?template=bug_report.yml">Report a bug</a><a class="btn" href="https://github.com/lonnietoonie/keepr-support/issues/new?template=feature_request.yml">Request a feature</a><a class="btn ghost" href="https://github.com/lonnietoonie/keepr-support/issues">See open issues</a></div>
+  <div class="figs" id="figs"></div>
+  <nav class="map" id="map" aria-label="Areas"></nav>
+</div></div>
+<div class="bar"><div class="wrap">
+  <input id="q" type="search" placeholder="Search features, e.g. iCloud, duplicates, Vault" aria-label="Search features">
+  <button class="tog" id="only" aria-pressed="false">Coming soon only</button>
+  <span id="count"></span>
+</div></div>
+<div class="band" style="padding-top:8px"><div class="wrap">
+  <div id="list"></div>
+  <p class="empty" id="empty">No feature matches that search.</p>
+  <footer>This page covers the iPhone and iPad app; the Android app is catching up. Coming soon features are being tested and may change before they ship. Found a problem or want something new? <a href="https://github.com/lonnietoonie/keepr-support/issues">Tell us on GitHub</a>; please never attach photos you want to keep private.</footer>
+</div></div>
+<script>
+{
+const A=[
+["review","Swipe review","The deck in Library","#9aa0ff",[
+["Swipe to keep or bin","Right keeps, left sends to Pending, with a haptic on each decision. Nothing is deleted until you confirm twice.","1.0"],
+["Swipe up to favourite","A clearly upward swipe hearts the photo, and the heart syncs to the Photos app.","1.2"],
+["Full-screen card","The photo fills the screen. Tap either side to step back or forward, pinch to zoom; the review ends when nothing is left to decide.","1.6"],
+["Size and date on the card","Each photo's size sits beside its date; Kept, Favourite and Pending show above the buttons.","2.0"],
+["Videos and Live Photos in the deck","They play in place, with sound even when the phone is on silent.","2.1"],
+["Filters and sort","One filter menu everywhere: unreviewed, months, media type, storage, Largest first. Your choice is remembered.","1.6"],
+["Card details","ⓘ shows size, date, place, album and file details, and opens the Enhance tools.","1.0"],
+["Move to an album","The album button shows which album a photo is in and moves or removes it.","1.6"],
+["Enhance from the card","Open the Enhance tools for the photo in front of you without leaving the deck.","2.0"]]],
+["library","Library","Years, months and grids","#6cc4ff",[
+["Years, Months and All","Library opens on Months; each month shows what it holds and how big it is.","1.8"],
+["Library card","Your library's real size, what you've cleared and what's waiting, with a Review button.","1.5"],
+["Pinch-zoom grids","From 2 to 7 photos a row, the same setting in every grid.","1.3"],
+["List view","Every item with its size, date and what shrinking it would save.","2.0.2"],
+["Storage filter","Show only items on this iPhone, or only those in iCloud.","2.0.2"],
+["Select and file","Select, Select All, then move or add a whole selection to an album.","1.7.3"],
+["Tile marks","Decisions, Pending, iCloud-only and compressed videos (a green camera) show on tiles.","1.2.1"],
+["A map for every month","The globe shows a month, year, trip or collection on the map.","1.8"],
+["Clean up line","A month's grid sums its duplicates, blurry shots and the videos that can shrink.","2.1"],
+["All caught up","When every photo has a decision, Library says so.","1.7"]]],
+["cleanup","Clean up","What's worth clearing, per month","#3ddc97",[
+["Clean up any month, trip or collection","Groups show what each frees: duplicates, similar shots, blurry, too dark, washed out, screenshots, Live Photos and videos. Free for everyone.","1.8"],
+["Suggestions ticked","Untick what you want to keep; the rest goes to Pending.","1.8"],
+["Compare with a slider","Drag a line between the best shot and any other, for similar shots and for duplicate sets.","2.0"],
+["iCloud video savings","Videos only in iCloud count too; the card shows what frees on the iPhone and what frees only in iCloud.","2.1"],
+["Overnight photo check","Blur, light and duplicates are checked while the phone charges, so Clean up opens ready. It can be turned off.","1.8"],
+["All clear","A month with nothing to clear says so first, with what's next underneath.","2.0"]]],
+["duplicates","Duplicates","On-device duplicate finder","#45d6c4",[
+["Scan by what photos show","Vision compares image content on the phone; nothing is uploaded and results are kept.","1.5"],
+["Runs in the background","The scan keeps going while you use the app, shows its progress, and keeps its work if you quit.","1.6"],
+["Keepr picks the best","Favourites, edits, burst picks, sharpness, exposure and closed eyes decide the starred copy.","1.6.1"],
+["Keep the best","Keep the pick and move the other copies to Pending, for one set or all.","1.6.1"],
+["What the copies cost","The total size of every extra copy, with a bar that fills as you clear them.","1.5"],
+["Sort sets","Newest, oldest or largest; step through with Previous and Next.","1.6"]]],
+["enhance","Enhance and shrink","Tools for one photo or video","#ff8cc6",[
+["Auto enhance","Balances light, colour and contrast in one tap, for photos and videos.","2.0.2"],
+["Upscale","Adds real detail to a small photo, up to 4× the pixels.","2.0.2"],
+["Remove background","Cuts out the subject and saves it as a new photo.","2.0.2"],
+["Restyle","Turns a photo into an animation, illustration or sketch with Apple Intelligence.","2.0.2"],
+["Remove grain","Smooths grain in low-light photos and videos.","2.0.2"],
+["Shrink photo","The same look in a much smaller file.","2.0.2"],
+["Shrink video","Smallest, Balanced or High quality with the size up front, or Custom. Keeps the video's own shape.","1.4"],
+["Delete the original when done","Off, the original waits in Pending; on, it's deleted once the copy is saved.","2.1"],
+["Live Photo to photo, video or GIF","Each shows the new size before you convert.","1.6"]]],
+["queue","Shrink queue","Many videos or Live Photos at once","#ffb35c",[
+["Batch shrink","Pick many videos, or Live Photos to keep just the photo, and shrink them one after another.","2.0.2"],
+["Smallest, Balanced, Custom","Balanced is recommended; the gear sets your own resolution, frame rate and quality, kept for next time.","2.1"],
+["iCloud items too","Videos only in iCloud download one at a time, each shrunk before the next, following the iCloud downloads setting.","2.0.2"],
+["Keeps going in the background","iOS shows progress in the Dynamic Island and on the Lock Screen.","2.1"],
+["Free space check","An item that wouldn't fit beside its copy is skipped, not failed.","2.1"],
+["Delete originals after the batch","Or send them to Pending to check first.","2.1"]]],
+["collections","Collections","Everything to browse","#c79bff",[
+["Smart collections","Vault, Favourites, Videos, Live Photos, Screenshots, Selfies and Portraits, those that free the most first.","1.2"],
+["Albums","Make, rename, delete and nest albums; empty ones show at once.","1.7.3"],
+["Shared albums","Read only, so nobody else's photos can be deleted; each has a map.","1.5"],
+["Trips","Grouped by date and place automatically.","1.2"],
+["Photo map","Every photo with a place, starting where you took the most.","1.6"],
+["Filters remembered per collection","A filter on Selfies stays without changing the others.","1.6.1"]]],
+["rewind","Rewind","Every day, year after year","#ffd84d",[
+["Any day across the years","Pick a date and see every photo taken on it. Its own tab since 1.7.","1.6"],
+["Reviewed days","A day is done once every photo has a decision; new photos reopen it.","1.6.1"],
+["Travel to a day","Twelve month heatmaps, then large day squares, filtered to done or to review.","1.6.1"],
+["Top days","The days you photographed most.","1.6"],
+["Named days","Pin birthdays and anniversaries, with a reminder that morning.","1.6"],
+["Day collage","Up to six varied photos in 2, 4 or 6, with labels, caption, border and background, shared as one image.","1.6"],
+["Tidy a day","A day's extra copies and screenshots in one short review.","1.6"],
+["Days follow where you were","A photo taken at 8 pm in New York stays on that day back home.","1.6"]]],
+["pending","Pending","Keepr's own bin","#ff6b6b",[
+["Nothing goes until you say","Everything you bin waits here.","1.0"],
+["Restore on every row","A list with date, size and Restore.","1.5"],
+["Step through full screen","Tap and pinch as in the deck.","1.6"],
+["Filter Pending","The same filter menu as everywhere else.","1.8"],
+["Review and delete","One confirmation in Keepr, one from iOS, then a summary of what you freed.","1.0"]]],
+["vault","Vault","Encrypted, on device","#7d84ff",[
+["Private and encrypted","Encrypted on the iPhone; only Face ID or the passcode opens it. Nobody else can see in.","1.7"],
+["Albums and moves","Sort into albums, move photos anywhere, or back to the library.","1.8"],
+["Recovery key","28 characters that open the Vault on a new iPhone. Keepr keeps no copy.","1.7"],
+["Encrypted backup","To your own iCloud Drive or a folder you pick. Apple stores it but can't read it.","1.7"],
+["Restore with progress","Finds the backup, downloads it from iCloud (asking on mobile data, waiting when offline), then restores.","2.1"],
+["Choice of lock","Face ID or passcode, Face ID only, and optional iCloud Keychain recovery.","1.7"]]],
+["progress","Progress and fun","Streaks, trophies, reminders","#3ddc97",[
+["Streaks","Clean regularly and Keepr counts the days.","1.3"],
+["Trophies","For photos deleted, space freed and big sessions, up to Ultimate Keepr; a card slides down when one unlocks.","1.3"],
+["Stats and activity","Total freed, library storage, full stats and an activity log.","1.3"],
+["Reminders","Streak, Pending, On This Day, weekly recap and events; never more than one a day.","1.6"],
+["Photo Quiz","A seasonal arcade game built from your own library; the first ran 9 Oct to 8 Nov.","1.6"]]],
+["app","App and account","Settings, Pro and everything around them","#a3a6b4",[
+["16 languages","Follows the phone, or pick one in the menu.","1.3"],
+["Appearance","Light, dark or match the phone.","1.2"],
+["iCloud downloads","Automatically, Wi-Fi only, or when you ask; Low Data Mode waits.","1.6.1"],
+["iPad","Every screen on iPad, any orientation.","1.7"],
+["Keepr Pro","Weekly, yearly or lifetime, with a free trial; removes every ad and the swipe limit.","1.7"],
+["Ads without Pro","Ad cards in the deck, three short ads for an hour ad-free, a limit of 100 swipes unlocked by one ad.","1.7.1"],
+["Launch loader","Your own photos light up while Keepr reads the library, with a key to the rings.","2.0"],
+["Help and feedback","How to use, report a bug, request a feature, share and rate.","1.1"],
+["Onboarding","Welcome slides, a plain photo access screen and the Pro offer.","1.5"]]]];
+// 2.0.2 never shipped on its own: its work rolled into 2.1.
+const unreleased=v=>v==="2.1"||v==="2.0.2";
+const isNew=unreleased;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const total=A.reduce((n,a)=>n+a[4].length,0);
+const since2=A.reduce((n,a)=>n+a[4].filter(f=>isNew(f[2])).length,0);
+const in21=A.reduce((n,a)=>n+a[4].filter(f=>unreleased(f[2])).length,0);
+const max=Math.max(...A.map(a=>a[4].length));
+document.getElementById("figs").innerHTML=[[total-in21,"features today"],[A.length,"areas of the app"],[in21,"coming in 2.1"],[16,"languages"]].map(([n,l])=>`<div class="fg"><b>${n}</b><span>${l}</span></div>`).join("");
+document.getElementById("map").innerHTML=A.map(a=>`<a class="tile" href="#${a[0]}" style="--c:${a[3]}"><i style="height:${Math.round(a[4].length/max*100)}%"></i><em>${a[4].length}</em><strong>${esc(a[1])}</strong><small>${esc(a[2])}</small></a>`).join("");
+const list=document.getElementById("list"),q=document.getElementById("q"),only=document.getElementById("only"),count=document.getElementById("count"),empty=document.getElementById("empty");
+function render(){
+  const t=q.value.trim().toLowerCase(),o=only.getAttribute("aria-pressed")==="true";let shown=0;
+  list.innerHTML=A.map(a=>{
+    const fs=a[4].filter(f=>(!o||isNew(f[2]))&&(!t||(a[1]+" "+f[0]+" "+f[1]).toLowerCase().includes(t)));
+    shown+=fs.length;if(!fs.length)return"";
+    return `<section id="${a[0]}" style="--c:${a[3]}"><header><h2>${esc(a[1])}</h2><p>${esc(a[2])}</p></header><ul>${fs.map(f=>`<li><h3>${esc(f[0])}</h3><span class="v${unreleased(f[2])?" n":""}">${unreleased(f[2])?"Coming soon":esc(f[2])}</span><p>${esc(f[1])}</p></li>`).join("")}</ul></section>`;
+  }).join("");
+  count.textContent=shown===total?`${total} features`:`${shown} of ${total}`;
+  empty.style.display=shown?"none":"block";
+}
+q.addEventListener("input",render);
+only.addEventListener("click",()=>{only.setAttribute("aria-pressed",only.getAttribute("aria-pressed")==="true"?"false":"true");render()});
+render();
+}
+</script>
+</body>
+</html>

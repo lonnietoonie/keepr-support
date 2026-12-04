@@ -1,0 +1,26 @@
+name: Request a feature
+description: Suggest something Keepr could do.
+title: "Idea: "
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [feature list](https://lonnietoonie.github.io/keepr-support/) and the open issues first: it may already exist or be coming soon. If someone has asked already, add a 👍 to their issue.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to do?
+      description: The task or the problem, in your own words.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How might Keepr help?
+      description: Optional. Your idea for how it could work.
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options: [iPhone, iPad, Android, All of them]
