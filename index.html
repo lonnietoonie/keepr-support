@@ -58,6 +58,19 @@ li p{grid-column:1/-1;margin:0;color:var(--sub);font-size:15px}
 .btn.ghost{background:transparent;color:var(--acc);border:1px solid var(--acc)}
 .btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 footer a{color:var(--acc)}
+.road{background:var(--card);border-block:1px solid var(--rule)}
+.road .lede a{color:var(--acc)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px;margin-top:24px;align-items:start}
+.col{background:var(--bg);border-radius:18px;padding:16px;border-top:4px solid var(--c)}
+.col h3{font-size:20px;font-weight:900}
+.cs{margin:2px 0 10px;color:var(--sub);font-size:14px}
+.col ol{list-style:none;margin:0 0 12px;padding:0}
+.col li{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
+.col li:last-child{border-bottom:0}
+.col li a{color:var(--ink);text-decoration:none}
+.col li a:hover{color:var(--acc);text-decoration:underline}
+.col li small{color:var(--sub);white-space:nowrap}
+.col li.wait{color:var(--sub)}
 .empty{color:var(--sub);margin-top:32px;display:none}
 footer{color:var(--sub);font-size:14px;border-top:1px solid var(--rule);margin-top:48px;padding-top:16px}
 @media(prefers-reduced-motion:no-preference){.tile i{transition:height .6s ease}}
@@ -68,9 +81,18 @@ footer{color:var(--sub);font-size:14px;border-top:1px solid var(--rule);margin-t
 <div class="band"><div class="wrap">
   <h1>Everything Keepr does</h1>
   <p class="lede">Keepr is a photo cleaner for iPhone and iPad: swipe to keep or bin, clear duplicates and blurry shots, shrink big videos, and lock private photos in an encrypted Vault. Everything happens on your phone. Each feature shows the version that brought it.</p>
-  <div class="links"><a class="btn" href="https://github.com/lonnietoonie/keepr-support/issues/new?template=bug_report.yml">Report a bug</a><a class="btn" href="https://github.com/lonnietoonie/keepr-support/issues/new?template=feature_request.yml">Request a feature</a><a class="btn ghost" href="https://github.com/lonnietoonie/keepr-support/issues">See open issues</a></div>
+  <div class="links"><a class="btn" href="https://github.com/lonnietoonie/keepr-support/issues/new?template=bug_report.yml">Report a bug</a><a class="btn" href="https://github.com/lonnietoonie/keepr-support/issues/new?template=feature_request.yml">Request a feature</a><a class="btn ghost" href="#roadmap">Roadmap</a><a class="btn ghost" href="https://github.com/lonnietoonie/keepr-support/issues">See open issues</a></div>
   <div class="figs" id="figs"></div>
   <nav class="map" id="map" aria-label="Areas"></nav>
+</div></div>
+<div class="band road"><div class="wrap">
+  <h2 id="roadmap">Roadmap</h2>
+  <p class="lede">What's being tested now, what's planned next, and the ideas people want most. Planned and requested items come live from <a href="https://github.com/lonnietoonie/keepr-support/issues">our public issues</a>; add a 👍 to the ones you want.</p>
+  <div class="cols">
+    <div class="col" style="--c:#ff8cc6"><h3>In testing</h3><p class="cs">Coming in 2.1</p><ol id="r-now"></ol></div>
+    <div class="col" style="--c:#9aa0ff"><h3>Planned</h3><p class="cs">Decided, not started or under way</p><ol id="r-next"><li class="wait">Loading…</li></ol></div>
+    <div class="col" style="--c:#3ddc97"><h3>Most requested</h3><p class="cs">Open ideas, most 👍 first</p><ol id="r-ideas"><li class="wait">Loading…</li></ol><a class="btn" href="https://github.com/lonnietoonie/keepr-support/issues/new?template=feature_request.yml">Request a feature</a></div>
+  </div>
 </div></div>
 <div class="bar"><div class="wrap">
   <input id="q" type="search" placeholder="Search features, e.g. iCloud, duplicates, Vault" aria-label="Search features">
@@ -203,6 +225,22 @@ function render(){
   count.textContent=shown===total?`${total} features`:`${shown} of ${total}`;
   empty.style.display=shown?"none":"block";
 }
+document.getElementById("r-now").innerHTML=A.flatMap(a=>a[4].filter(f=>unreleased(f[2])).map(f=>`<li><span>${esc(f[0])}</span><small>${esc(a[1])}</small></li>`)).join("");
+const API="https://api.github.com/repos/lonnietoonie/keepr-support/issues?state=open&per_page=100&labels=";
+const item=i=>`<li><a href="${esc(i.html_url)}">${esc(i.title.replace(/^(Idea|Bug):\s*/i,""))}</a><small>${i.reactions&&i.reactions["+1"]?"👍 "+i.reactions["+1"]:"#"+i.number}</small></li>`;
+const none=t=>`<li class="wait">${t}</li>`;
+async function load(label,id,emptyText,rank){
+  const el=document.getElementById(id);
+  try{
+    const r=await fetch(API+encodeURIComponent(label),{headers:{Accept:"application/vnd.github+json"}});
+    if(!r.ok)throw 0;
+    let xs=(await r.json()).filter(i=>!i.pull_request);
+    if(rank){xs=xs.filter(i=>!i.labels.some(l=>l.name==="planned")).sort((a,b)=>(b.reactions?.["+1"]||0)-(a.reactions?.["+1"]||0)).slice(0,8)}
+    el.innerHTML=xs.length?xs.map(item).join(""):none(emptyText);
+  }catch(e){el.innerHTML=none('Couldn\'t load right now. <a href="https://github.com/lonnietoonie/keepr-support/issues">See them on GitHub</a>.')}
+}
+load("planned","r-next","Nothing planned yet.",false);
+load("enhancement","r-ideas","No ideas yet. Be the first.",true);
 q.addEventListener("input",render);
 only.addEventListener("click",()=>{only.setAttribute("aria-pressed",only.getAttribute("aria-pressed")==="true"?"false":"true");render()});
 render();
