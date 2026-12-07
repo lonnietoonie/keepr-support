@@ -116,6 +116,8 @@ const A=[
 ["Videos and Live Photos in the deck","They play in place, with sound even when the phone is on silent.","2.1"],
 ["Filters and sort","One filter menu everywhere: unreviewed, months, media type, storage, Largest first. Your choice is remembered.","1.6"],
 ["Card details","ⓘ shows size, date, place, album and file details, and opens the Enhance tools.","1.0"],
+["Photo info as in Photos","ⓘ lays out the camera, lens, megapixels and exposure the way the Photos app does, with the albums a photo is in.","2.1"],
+["Gallery view","Switch the deck to a gallery, as in Photos: swipe or tap a thumbnail to move, tap the photo to hide the buttons. Undo now sits beside ✕ ♥ ✓.","2.1"],
 ["Move to an album","The album button shows which album a photo is in and moves or removes it.","1.6"],
 ["Enhance from the card","Open the Enhance tools for the photo in front of you without leaving the deck.","2.0"]]],
 ["library","Library","Years, months and grids","#6cc4ff",[
@@ -133,7 +135,8 @@ const A=[
 ["Clean up any month, trip or collection","Groups show what each frees: duplicates, similar shots, blurry, too dark, washed out, screenshots, Live Photos and videos. Free for everyone.","1.8"],
 ["Suggestions ticked","Untick what you want to keep; the rest goes to Pending.","1.8"],
 ["Compare with a slider","Drag a line between the best shot and any other, for similar shots and for duplicate sets.","2.0"],
-["iCloud video savings","Videos only in iCloud count too; the card shows what frees on the iPhone and what frees only in iCloud.","2.1"],
+["iCloud video savings","Videos only in iCloud count too; the card shows what frees on this iPhone and what frees in iCloud.","2.1"],
+["iCloud Live Photos","Live Photos only in iCloud are listed too, each marked with a cloud, to keep just the photo in one batch.","2.1"],
 ["Overnight photo check","Blur, light and duplicates are checked while the phone charges, so Clean up opens ready. It can be turned off.","1.8"],
 ["All clear","A month with nothing to clear says so first, with what's next underneath.","2.0"]]],
 ["duplicates","Duplicates","On-device duplicate finder","#45d6c4",[
@@ -151,6 +154,7 @@ const A=[
 ["Remove grain","Smooths grain in low-light photos and videos.","2.0.2"],
 ["Shrink photo","The same look in a much smaller file.","2.0.2"],
 ["Shrink video","Smallest, Balanced or High quality with the size up front, or Custom. Keeps the video's own shape.","1.4"],
+["Shrink a video in the background","One video keeps shrinking while you use Keepr or another app, with its progress in the Dynamic Island.","2.1"],
 ["Delete the original when done","Off, the original waits in Pending; on, it's deleted once the copy is saved.","2.1"],
 ["Live Photo to photo, video or GIF","Each shows the new size before you convert.","1.6"]]],
 ["queue","Shrink queue","Many videos or Live Photos at once","#ffb35c",[
@@ -235,7 +239,8 @@ async function load(label,id,emptyText,rank){
   try{
     const r=await fetch(API+encodeURIComponent(label),{headers:{Accept:"application/vnd.github+json"}});
     if(!r.ok)throw 0;
-    let xs=(await r.json()).filter(i=>!i.pull_request);
+    // Built and being tested: those show under In testing, not here.
+    let xs=(await r.json()).filter(i=>!i.pull_request&&!i.labels.some(l=>l.name==="in testing"));
     if(rank){xs=xs.filter(i=>!i.labels.some(l=>l.name==="planned")).sort((a,b)=>(b.reactions?.["+1"]||0)-(a.reactions?.["+1"]||0)).slice(0,8)}
     el.innerHTML=xs.length?xs.map(item).join(""):none(emptyText);
   }catch(e){el.innerHTML=none('Couldn\'t load right now. <a href="https://github.com/lonnietoonie/keepr-support/issues">See them on GitHub</a>.')}
