@@ -11,6 +11,6 @@ Keepr is a photo cleaner for iPhone and iPad: swipe to keep or bin, clear duplic
 
 Issues here are public. Please leave out anything private, and never attach photos you want to keep to yourself.
 
-To put an idea on the roadmap, label its issue `planned`. Ideas people want most rise by 👍.
+To put an idea on the roadmap, label its issue `planned`. Once it's built and being tested, add `in testing` too; it then leaves the Planned list. Ideas people want most rise by 👍.
 
 This repository holds Keepr's feature list and public issues. The app's own code is private.
