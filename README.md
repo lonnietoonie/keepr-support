@@ -2,7 +2,7 @@
 
 Keepr is a photo cleaner for iPhone and iPad: swipe to keep or bin, clear duplicates and blurry shots, shrink big videos, and lock private photos in an encrypted Vault. Everything happens on your phone.
 
-- **[Claim a free lifetime code](https://www.keeprphoto.app/giveaway)**, until 31 January 2027.
+- **[Claim a free lifetime code](https://apphunt.app/app/keepr-photo-organizer-vault)**, until 31 January 2027.
 - **[See every feature](https://lonnietoonie.github.io/keepr-support/)**, and what's coming soon.
 - **[Roadmap board](https://github.com/users/lonnietoonie/projects/2)**: Ideas, Planned, In progress, In testing and Shipped, on GitHub.
 - **[Roadmap](https://lonnietoonie.github.io/keepr-support/#roadmap)**: what's in testing, what's planned and the most requested ideas.
