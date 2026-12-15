@@ -1,0 +1,48 @@
+name: Report a bug
+description: Something in Keepr isn't working as it should.
+title: "Bug: "
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping make Keepr better. Issues here are public, so please leave out anything private, and never attach photos you want to keep to yourself.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you saw, and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we make it happen?
+      description: The steps, one per line.
+      placeholder: |
+        1. Open Collections
+        2. Tap Clean up on a month
+        3. ...
+  - type: dropdown
+    id: device
+    attributes:
+      label: Device
+      options: [iPhone, iPad, Android]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Keepr version
+      description: Menu, then scroll to the bottom.
+      placeholder: "2.0.1"
+  - type: input
+    id: os
+    attributes:
+      label: iOS or Android version
+      placeholder: "iOS 26.1"
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Optional. Drag them here, but crop out any private photos.
